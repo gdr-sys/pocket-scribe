@@ -1,0 +1,16 @@
+// ---- CSS personalizzato e ritocchi pronti ----
+const RITOCCHI={centrati:['Titoli al centro','.pagina h1,.pagina h2{text-align:center}'],maiuscoletto:['Titoli in maiuscoletto','.pagina h1,.pagina h2,.pagina h3{font-variant-caps:small-caps}'],giustifica:['Testo giustificato','.pagina p{text-align:justify}'],rientro:['Rientro a inizio paragrafo','.corpo>p+p:not(.fig,.capo){text-indent:1.4em;margin-top:-.6em}'],filo:['Linea tra le colonne','.corpo{column-rule:1.5px solid var(--riga)}'],ariosa:['Righe più distanziate','.pagina{line-height:1.58}'],griglia:['Tabelle con i bordi','.pagina td,.pagina th{border:1px solid var(--riga)}'],centro:['Numero di pagina al centro','.piede{justify-content:center;gap:14px}'],pulita:['Senza decorazioni del tema','.pagina::before{display:none}']};
+const ALIAS=[[/\.page\b(?!-)/g,'.pagina'],[/\.monster\b/g,'.scheda'],[/\.note\b/g,'.nota'],[/\.descriptive\b/g,'.lettura'],[/\.quote\b/g,'.citazione'],[/\.wide\b/g,'.largo'],[/\.toc\b/g,'.indice']];
+// Il browser legge il CSS e scarta gli errori; qui ogni regola viene limitata alle pagine, così non tocca l'app
+function cssPer(testo,sel){let S;try{S=new CSSStyleSheet();S.replaceSync(testo)}catch{return''}
+  const taglia=s=>{const v=[''];let d=0;for(const c of s){if('(['.includes(c))d++;if(')]'.includes(c))d--;if(c===','&&!d)v.push('');else v[v.length-1]+=c}return v};
+  const una=r=>{if(r instanceof CSSStyleRule){let s=r.selectorText;for(const[a,b]of ALIAS)s=s.replace(a,b);return taglia(s).map(x=>{x=x.trim();return/^(:root|html|body)$/.test(x)?sel+' .pagina':sel+' '+x}).join(',')+'{'+r.style.cssText+[...(r.cssRules||[])].map(x=>x.cssText).join('')+'}'}
+    if(r instanceof CSSMediaRule)return`@media ${r.conditionText}{${[...r.cssRules].map(una).join('')}}`;if(r instanceof CSSSupportsRule)return`@supports ${r.conditionText}{${[...r.cssRules].map(una).join('')}}`;
+    return r instanceof CSSFontFaceRule||r instanceof CSSKeyframesRule?r.cssText:''};
+  return[...S.cssRules].map(una).join('\n').replace(/<\//g,'<\\/')}
+const cssDoc=(d,sel)=>cssPer((d.ritocchi||[]).map(k=>RITOCCHI[k]?.[1]||'').join('\n')+'\n'+(d.css||''),sel);
+function difetto(t){const s=t.replace(/\/\*[\s\S]*?\*\//g,'').replace(/"[^"\n]*"|'[^'\n]*'/g,'');let d=0;for(const c of s){if(c==='{')d++;if(c==='}'&&--d<0)return'C’è una parentesi } di troppo.'}return d?'Manca una parentesi }.':''}
+const APPIGLI=[['Pagina','.pagina {\n  --carta: #f6f0dd;\n}'],['Titoli','.pagina h1 {\n  color: #8e2f35;\n}'],['Testo','.pagina p {\n  line-height: 1.5;\n}'],['Nota','.nota {\n  background: #e3e6c8;\n}'],['Lettura','.lettura {\n  font-style: normal;\n}'],['Mostro','.scheda {\n  border-radius: 12px;\n}'],['Tabelle','.pagina th {\n  background: #0001;\n}'],['Un tuo blocco','/* Nel testo: {{segreto ... }} */\n.segreto {\n  border: 2px solid var(--acc);\n  padding: 12px;\n}']];
+
+RITOCCHI.inchiostro=['Risparmia inchiostro','.pagina{--carta:#fff;--box:#fff;--box2:#fff;--ink:#111;--tit:#111;--acc:#555;--riga:#1117;color:#111}.pagina::before{display:none}.nota,.privilegio,.cartiglio{border:1px solid #1117}'];
+const cssFont=d=>(Array.isArray(d.font)?d.font:[]).map(([n,id])=>{const s=doc?.res?.[id];return s&&/^data:font\/[\w+-]+;base64,[\w+/=]+$/.test(s)?`@font-face{font-family:"${n.replace(/[^\wÀ-ÿ -]/g,'')}";src:url(${s})}`:''}).join('\n');

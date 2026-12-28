@@ -1,0 +1,34 @@
+Copyright (c) 2026 Noemi Marcolini. Tutti i diritti riservati.
+All rights reserved.
+
+ITALIANO
+
+Il codice sorgente, la grafica, i testi originali, le icone e il logo di
+Pocket Scribe sono opera di Noemi Marcolini e sono protetti dal diritto
+d'autore. È consentito usare gratuitamente l'app pubblicata per giocare.
+
+Senza il permesso scritto dell'autrice non è consentito copiare, modificare,
+distribuire, ripubblicare, vendere o usare in altri progetti, in tutto o in
+parte, il codice o gli altri materiali di questo repository. Poter leggere il
+codice non concede alcuna licenza.
+
+MATERIALE DI TERZI
+
+Le note di licenza pronte da inserire nei documenti citano opere e marchi dei
+rispettivi proprietari. Pocket Scribe è un progetto indipendente, non affiliato
+a Wizards of the Coast né ad altri editori.
+
+js/qrcode.js è di Kazuhiko Arase, licenza MIT.
+
+I caratteri in assets/fonts sono distribuiti con licenza SIL Open Font License o
+Apache 2.0 (testi in assets/fonts/LICENZE.txt) e non sono coperti dalla riserva
+qui sopra.
+
+ENGLISH
+
+The source code, design, original text, icons and logo of Pocket Scribe are
+the work of Noemi Marcolini and are protected by copyright. You may use the
+published app free of charge to play. You may not copy, modify, distribute,
+republish, sell or reuse the code or other materials in this repository, in
+whole or in part, without the author's written permission. Fonts and js/qrcode.js
+remain under their own licenses as stated above.
